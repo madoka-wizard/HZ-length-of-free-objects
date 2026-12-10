@@ -1,0 +1,10 @@
+.lake/
+.tools/
+/paper/
+/tmp/
+*.zip
+*.olean
+*.ilean
+*.trace
+*.log
+__pycache__/
