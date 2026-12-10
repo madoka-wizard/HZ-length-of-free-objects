@@ -1,5 +1,8 @@
 # HZ-length and integral wreath quotients
 
+For a group $G$, let $\ell_{H\mathbb Z}(G)$ denote the length of the transfinite
+lower central series of its integral homological localization $LG$.
+
 This project proves
 
 $$
@@ -8,9 +11,13 @@ G \twoheadrightarrow \mathbb Z\wr\mathbb Z
 \omega^\omega\leq \ell_{H\mathbb Z}(G).
 $$
 
-No finite-generation assumption is imposed on the source group. The proof detects
-nontrivial images of the lower central series of the localized rank-two free group
-in the localization of the integral wreath product.
+In particular, for every nonabelian free group $F$ and every nonabelian free
+metabelian group $M$,
+
+$$
+\ell_{H\mathbb Z}(F)\geq\omega^\omega,\qquad
+\ell_{H\mathbb Z}(M)\geq\omega^\omega.
+$$
 
 Lean **4.29.0** and Mathlib commit
 `8a178386ffc0f5fef0b77738bb5449d50efeea95` are pinned in the Lake configuration.
@@ -78,5 +85,5 @@ The [development notes](docs/Development.md) give focused and offline checks.
 Public imports contain no audit commands.
 
 The local article and the supplied proof PDF are in `paper/`, which is excluded
-from Git. The article uses local source badges. Its build script can later replace
-the local links by links to a published GitHub revision.
+from Git. The article's badges link to the corresponding Lean declarations at a
+fixed GitHub revision.
