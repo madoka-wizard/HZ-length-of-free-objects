@@ -43,16 +43,14 @@ reused only when its source and transitive local source dependencies match. New
 compiler output is written inside this project; input caches are read-only.
 Use `--force` to recompile the selected local source closure.
 
-## Local article
+## Article
 
-`paper/` is deliberately ignored. It contains the supplied PDF, the new TeX
-article, generated local source views, and the compiled PDF. Its build script
-checks that every numbered statement has a badge and that every badge resolves
-to an existing Lean declaration. Set its GitHub base URL only after publication.
+The standalone TeX source and PDF are in `paper/`. To rebuild the article:
 
 ```sh
-python paper/build.py
+cd paper
+latexmk -pdf -interaction=nonstopmode -halt-on-error hz-length-wreath.tex
 ```
 
-This requires `latexmk` and TeX Live. The output is
-`paper/output/pdf/hz-length-wreath.pdf`.
+This requires `latexmk` and TeX Live. The Lean badges link to a fixed GitHub
+revision. Local reference files and build artifacts are ignored.

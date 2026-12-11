@@ -1,0 +1,492 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm}
+\usepackage[a4paper,left=24mm,right=24mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{xcolor,enumitem,needspace,tikz-cd}
+\colorlet{leanblue}{blue!55!black}
+\usepackage[colorlinks=true,allcolors=leanblue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.2\baselineskip}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\numberwithin{equation}{section}
+\newtheorem{lemma}[equation]{Lemma}
+\newtheorem{proposition}[equation]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\leanref}[1]{\csname lean@#1\endcsname}
+\newcommand{\leanproof}[1]{%
+  \leavevmode\unskip\nobreak\hfill
+  \mbox{\href{#1}{\normalfont\sffamily\bfseries\footnotesize
+    \textcolor{leanblue}{Lean 4}}}%
+  \par\nobreak\noindent\ignorespaces}
+% BEGIN LEAN LINKS
+\expandafter\def\csname lean@main\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/WreathLength/MainResults.lean\#L9-L14}
+\expandafter\def\csname lean@image\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/WreathLength/MainResults.lean\#L15-L20}
+\expandafter\def\csname lean@residual\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/HZFormalization/FreeToWreath/Setup.lean\#L42-L46}
+\expandafter\def\csname lean@completion\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/WreathLength/PaperFacts.lean\#L10-L15}
+\expandafter\def\csname lean@surface\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/HZFormalization/SurfaceFamily.lean\#L141-L192}
+\expandafter\def\csname lean@exterior\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/WreathLength/PaperFacts.lean\#L16-L30}
+\expandafter\def\csname lean@vectorlift\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/HZFormalization/RationalOreTowerVectorLifting.lean\#L31-L41}
+\expandafter\def\csname lean@cover\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/HZFormalization/FreeToWreath/Induction.lean\#L15-L27}
+\expandafter\def\csname lean@extract\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/HZFormalization/FreeToWreath/Induction.lean\#L28-L33}
+\expandafter\def\csname lean@initial\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/HZFormalization/FreeToWreath/Base.lean\#L105-L151}
+\expandafter\def\csname lean@prescribed\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/HZFormalization/FreeToWreath/Successor.lean\#L15-L31}
+\expandafter\def\csname lean@pairs\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/WreathLength/MainResults.lean\#L21-L33}
+\expandafter\def\csname lean@coordinates\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/HZFormalization/PartialCoordinateProjectivity.lean\#L67-L97}
+\expandafter\def\csname lean@modulecover\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/HZFormalization/InsertionProjectiveCover.lean\#L26-L77}
+\expandafter\def\csname lean@torsion\endcsname{https://github.com/madoka-wizard/HZ-length-of-free-objects/blob/b9966f8888e7426db2dc7fe49b9c832c8af73c9a/HZFormalization/InsertionTorsionFree.lean\#L54-L66}
+% END LEAN LINKS
+\title[HZ-length and wreath quotients]{On $H\Z$-length of groups admitting an epimorphism onto $\Z\wr\Z$}
+\date{}
+\hypersetup{pdftitle={On HZ-length of groups admitting an epimorphism onto Z wr Z},pdfauthor={}}
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1em
+\begin{document}
+\begin{abstract}
+Every group admitting an epimorphism onto $\Z\wr\Z$ has $H\Z$-length at least
+$\omega^\omega$.
+This is a machine-generated companion to the formalization, intended to make
+the Lean proof human-readable.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Let $L$ denote integral homological localization. A group is $H\Z$-local if
+maps into it extend uniquely across homomorphisms inducing an isomorphism
+on $H_1(-;\Z)$ and an epimorphism on $H_2(-;\Z)$.
+We use the transfinite lower central series
+\[
+ \gamma_1G=G,\qquad \gamma_{\alpha+1}G=[\gamma_\alpha G,G],\qquad
+ \gamma_\lambda G=\bigcap_{\alpha<\lambda}\gamma_\alpha G
+\]
+at limit ordinals, and put $L_\alpha G=LG/\gamma_\alpha(LG)$.
+The $H\Z$-length $\ell_{H\Z}(G)$ is the least positive $\alpha$ with
+$\gamma_\alpha(LG)=1$; see~\cite{bousfield}.
+
+\begin{maintheorem}\label{thm:length}
+\leanproof{\leanref{main}}
+If $G$ admits an epimorphism onto $\Z\wr\Z$, then
+$\ell_{H\Z}(G)\ge\omega^\omega$.
+\end{maintheorem}
+
+Put $C=\langle t\rangle\cong\Z$ and $\Z\wr\Z=\Z[C]\rtimes C$.
+Let $F=F(x,y)$ and let
+\[
+ \pi\colon F\twoheadrightarrow\Z\wr\Z,\qquad
+ x\longmapsto(1,1),\quad y\longmapsto(0,t).
+\]
+
+\begin{maintheorem}\label{thm:image}
+\leanproof{\leanref{image}}
+For $1\le\alpha<\omega^\omega$,
+$\im(\gamma_\alpha(LF)\xrightarrow{L\pi}L(\Z\wr\Z))\ne1$.
+\end{maintheorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:length} from Theorem~\ref{thm:image}]
+Lift the two standard generators of $\Z\wr\Z$ through the given epimorphism
+$q\colon G\twoheadrightarrow\Z\wr\Z$. This gives $f\colon F\to G$ with
+$qf=\pi$, hence $Lq\,Lf=L\pi$. A nontrivial image under $L\pi$ remains
+nontrivial under $Lf$. Functoriality of the lower central series therefore
+gives $\gamma_\alpha(LG)\ne1$ for every $1\le\alpha<\omega^\omega$.
+\end{proof}
+
+All element commutators below are $[a,b]=a^{-1}b^{-1}ab$.
+All tensor products without a subscript are over $\Q$.
+
+\section{Local residuals and completed relations}
+Set $Q_0=LF$ and $Q_{k+1}=\gamma_\omega(Q_k)$.
+Write $\widehat F$ for the pronilpotent completion of $F$.
+
+\begin{lemma}\label{lem:residual}
+\leanproof{\leanref{residual}}
+For every $k\ge0$, the group $Q_k$ is local and
+$Q_k\subseteq\gamma_{\omega^k}(LF)$.
+\end{lemma}
+\begin{proof}
+The kernel of a homomorphism between local groups is local. The nilpotent
+residual is the kernel of the map to the product of the nilpotent quotients.
+This proves locality by induction.
+
+For the inclusion, prove simultaneously
+\[
+ Q_k\subseteq\gamma_{\omega^k}(LF),\qquad
+ [\gamma_\beta(LF),Q_k]\subseteq\gamma_{\beta+\omega^k}(LF)
+ \quad(\beta\ge1).
+\]
+Both assertions hold for $k=0$. The three-subgroup lemma gives, by induction
+on $n$, the same estimates with $Q_k$ replaced by $\gamma_n(Q_k)$ and
+$\omega^k$ replaced by $\omega^k n$. Intersect over $n$.
+\end{proof}
+
+\begin{lemma}\label{lem:completion}
+\leanproof{\leanref{completion}}
+The natural map $L_\omega F\to\widehat F$ is an isomorphism.
+\end{lemma}
+\begin{proof}
+Its kernel is trivial by construction of the lower central quotients.
+The map $F\to\widehat F$ is onto on abelianizations, since $F$ is finitely
+generated. The comparison $LF\to\widehat F$ is consequently onto, and
+its kernel is $\gamma_\omega(LF)$.
+\end{proof}
+
+Use the rational series coordinate in which $t$ acts by $\exp(X)$.
+Thus the usual augmentation coordinate is $\exp(X)-1$.
+Write $\nu\colon\widehat F\to\Q[[X]]\rtimes\Q$ for the map
+$x\mapsto(1,0)$, $y\mapsto(0,1)$, where $a\in\Q$ acts by
+multiplication by $\exp(aX)$.
+
+\begin{lemma}\label{lem:surface}
+\leanproof{\leanref{surface}}
+There is an uncountable set $\mathcal S\subseteq\Q[[X]]$ such that, for
+every $P\in\mathcal S$, there are $R,S\in\widehat F$ with
+\[
+ [R,x][S,y]=1,\qquad \nu(R)=(P,0),\qquad \nu(S)=1.
+\]
+\end{lemma}
+\begin{proof}
+The completed surface construction of~\cite[Proposition~4.1]{im2019}
+prescribes an arbitrary binary sequence in successive even coefficients.
+The resulting coefficient map is injective. Inverting the two generators
+converts the construction to the stated commutator convention. The
+homomorphism is determined by its generator values, since the target is
+residually nilpotent. \end{proof}
+
+\section{Coefficient covers}
+Define
+\[
+ B_0=C,\quad D_k=\Frac(\Q[B_k]),\quad
+ B_{k+1}=(D_k,+)\rtimes B_k,\qquad
+ g_0=t,\quad g_{k+1}=(1,1).
+\]
+The action is left multiplication. These are countable solvable ordered
+groups. Their rational group rings are Ore domains~\cite{cochran}.
+Put $R_k=\Q[B_k]$ and $A_k=\bigwedge^2_\Q D_k$, with diagonal action.
+Let $\overline{(-)}$ denote the anti-involution of $D_k$ induced
+by group inversion.
+
+\begin{lemma}\label{lem:exterior}
+\leanproof{\leanref{exterior}}
+The $R_k$-module $A_k$ is countable and projective. The map
+\[
+ e_k(u\wedge v)=\bar u v-\bar v u
+\]
+is $B_k$-invariant, and $e_k(g_k\wedge1)=g_k^{-1}-g_k\ne0$.
+\end{lemma}
+\begin{proof}
+Clearing the two coordinate denominators identifies $D_k\otimes D_k$
+with the proper-coordinate subalgebra for two coordinates. It is projective
+by Lemma~\ref{lem:coordinates}. Antisymmetrization makes $A_k$ a direct
+summand. Countability follows from that of $D_k$. The formula for $e_k$
+is alternating and invariant under simultaneous left multiplication.
+Finally $g_k^2\ne1$.
+\end{proof}
+
+Extensions in this section have a specified lift of $C$, and all maps
+preserve it. For an extension with abelian kernel $A$ and an equivariant
+map $j\colon A\to M$, write $E_j$ for the pushout. If $c$ is its factor
+set, multiplication in $E_j$ is
+\begin{equation}\label{eq:pushout}
+ (m,h)(m',h')=(m+h m'+j c(h,h'),hh').
+\end{equation}
+
+\begin{lemma}\label{lem:vectorlift}
+\leanproof{\leanref{vectorlift}}
+Let $P$ be a countably generated projective $R_k$-module and let $V$ be a
+left $D_k$-vector space. For an extension $1\to P\to E\to H\to1$
+whose kernel action factors through $B_k$, and an $R_k$-linear map
+$j\colon P\to V$, every map $u\colon L_\beta(\Z\wr\Z)\to H$, $\beta\ge1$,
+lifts to $E_j$ from $L_{\beta+\omega^{k+1}}(\Z\wr\Z)$.
+\end{lemma}
+\begin{proof}
+The cyclic case is successive lifting of central coefficients, followed by
+a limit. For the successor step use the insertion modules described in
+the appendix. Their truncation kernels have projective numerator
+submodules over $R_{k-1}$. These follow from Lemma~\ref{lem:coordinates}
+by tensoring with the coefficient space and averaging over the finite
+coordinate permutations.
+
+At each truncation apply the preceding level to its numerator kernel;
+the cocycle has values there because every positive-degree insertion has
+proper coordinate support. The compatible lifts assemble by completeness.
+The depth increments are
+$\sup_{n<\omega}(\beta+\omega^k n)=\beta+\omega^{k+1}$.
+A prescribed degree-zero lift is retained by starting with that
+truncation.
+
+For a projective kernel, embed it as a summand of a countable free module
+and apply the coefficient lifts to its coordinates. Ore localization is
+exact. The resulting injection into the localized product permits every
+map to $V$ to extend linearly. Pushing out by this extension gives the
+required lift. A central lift gains one lower central stage: the pullback
+over $L(\Z\wr\Z)$ is local, and the next commutator kills its central kernel.
+\end{proof}
+
+\begin{lemma}\label{lem:cover}
+\leanproof{\leanref{cover}}
+For each $k\ge0$ there are an $R_k$-module $M$, an $R_k$-linear map
+$j\colon A_k\to M$, and subspaces $M=M^0,M^1,\ldots$
+with the following properties. Put $T=g_k-1$ and $w_k=g_k\wedge1$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=0pt]
+\item $TM^n\subseteq M^{n+1}$ and $(g_k^{-1}-1)M\subseteq M^1$.
+\item If $v\notin M^1$, then $T^n v\notin M^{n+1}$ for every $n\ge0$.
+\item $j(w_k)\notin M^1$, and $M\to D_k\otimes_{R_k}M$ is injective.
+\item For every extension with kernel $A_k$, pushout by $j$ admits the
+lift in Lemma~\ref{lem:vectorlift}, with the same depth increment.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $k=0$, take a product of copies of $\Q[[Z]]$, with $t$ acting by $1+Z$.
+A projective splitting of $A_0$ supplies the coefficient map. Its reduction
+modulo $Z$ is injective on the cyclic coinvariants. Lemma~\ref{lem:exterior}
+therefore gives (iii). The remaining assertions follow from multiplication
+by $Z$ and successive central lifting.
+
+For $k>0$, apply the insertion cover of Lemma~\ref{lem:modulecover} to
+$A_k$. Its degree-zero kernel is generated by the normal additive factor
+of $B_k$. The invariant map $e_k$ vanishes on these relations and is
+nonzero on $w_k$; hence $j(w_k)$ has nonzero degree zero.
+Insertion by $1$ is injective on every leading coefficient. Since
+$g_k-1=\exp(L_1)-1$ has leading operator $L_1$, this gives (i) and (ii).
+Lemma~\ref{lem:torsion} gives the second part of (iii). Apply
+Lemma~\ref{lem:vectorlift} at level $k-1$ to the projective numerator
+intersections of successive truncations. Their limit gives (iv).
+\end{proof}
+
+\section{Induction on pairs}
+
+\begin{lemma}\label{lem:extract}
+\leanproof{\leanref{extract}}
+Let $p,r,s,h\in LF$, with $h\in Q_k$ and
+$d=[r,p][s,h]\in Q_{k+1}$. Suppose that a map
+$\chi\colon L_{\omega^{k+1}}(\Z\wr\Z)\to B_{k+1}$ extending
+$\Z\wr\Z\to C\hookrightarrow B_{k+1}$
+satisfies
+\[
+ \chi(L\pi(p))=(1,1),\quad \chi(L\pi(r))=(g_k,1),\quad
+ \chi(L\pi(s))=1,\quad \chi(L\pi(h))\in D_k\times\{g_k\}.
+\]
+Then there are $p',h'\in Q_{k+1}$ and
+$\rho\colon L_{\omega^{k+1}\cdot2}(\Z\wr\Z)\to(D_k\times D_k)\rtimes B_k$
+with $\rho(L\pi(p'))=((1,0),1)$ and $\rho(L\pi(h'))=((0,1),1)$.
+\end{lemma}
+\begin{proof}
+Use the central group $A_k\times D_k$ with multiplication
+$(a,u)(a',u')=(a+a'+\tfrac12u\wedge u',u+u')$, and take its
+semidirect product with $B_k$. Push out its kernel along the map $j$ of
+Lemma~\ref{lem:cover}. Property (iv) lifts $\chi$ to this extension;
+call the lift $\widetilde\chi$.
+
+Lemma~\ref{lem:residual} implies $\chi(L\pi(Q_{k+1}))=1$.
+Thus the lifted image of $Q_{k+1}$ lies in $M$. The commutator calculation gives
+\[
+ v:=\widetilde\chi(L\pi(d))\equiv j(g_k\wedge1)\pmod{M^1}.
+\]
+In particular $v\notin M^1$.
+
+For each binary sequence $a=(a_i)$ solve in the local group $Q_k$
+\begin{equation}\label{eq:binary}
+ u_i=d^{a_i}h u_{i+1}h^{-1}u_{i+1}^{-1}.
+\end{equation}
+Existence and uniqueness follow from the balanced-system characterization
+of local groups~\cite{dfos}. Modulo $Q_{k+1}$, the equations inductively
+place every $u_i$ in each finite lower central term. Hence $u_i\in Q_{k+1}$.
+Their images $z_i$ in $M$ satisfy
+$z_i=a_i v+Tz_{i+1}$.
+If two initial values agree and the first differing bit is $n$, then
+$T^n v\in M^{n+1}$, contrary to (ii). There are therefore uncountably many
+initial values. By (iii), they remain distinct in $D_k\otimes_{R_k}M$.
+
+The $D_k$-span of the image of $j(A_k)$ is countable. Choose two of the
+initial values independent modulo this span and take a $D_k$-linear map
+to $D_k^2$ that kills the span and sends these values to $(1,0),(0,1)$.
+It kills the cocycle in~\eqref{eq:pushout}. Consequently
+$(m,u,b)\mapsto(\lambda(1\otimes m),b)$ is a homomorphism.
+Its composite with $\widetilde\chi$ is the required detector.
+\end{proof}
+
+\begin{lemma}\label{lem:initial}
+\leanproof{\leanref{initial}}
+The hypotheses of Lemma~\ref{lem:extract} hold for $k=0$.
+\end{lemma}
+\begin{proof}
+Embed $\Q(t)$ in $\Q((X))$ by $t=\exp(X)$.
+Choose $P\in\mathcal S\setminus\Q(t)$ from Lemma~\ref{lem:surface}.
+The completed lamp construction supplies an uncountable set of liftable
+series $f$. Choose one outside the countable field $\Q(t)(P)$.
+Then $1,f,Pf$ are independent over $\Q(t)$: any dependence involving $f$
+would put it in that field, and the remaining dependence would make $P$
+rational.
+
+Choose $p\in LF$ mapping to the lamp $f$, and put $h=y$.
+Apply $x\mapsto p$, $y\mapsto h$ to lifts of the completed relation.
+The resulting elements $r,s$ map to lamps $Pf,0$, and
+$[r,p][s,h]\in Q_1$, by Lemma~\ref{lem:completion}.
+Choose a $\Q(t)$-linear functional $\ell$ with
+$\ell(1)=0$, $\ell(f)=1$, $\ell(Pf)=t$.
+It kills the integral Laurent lamps. Hence
+$(a,t^n)\mapsto(\ell(a),t^n)$ defines a map $L_\omega(\Z\wr\Z)\to B_1$
+with the required values.
+\end{proof}
+
+\begin{lemma}\label{lem:prescribed}
+\leanproof{\leanref{prescribed}}
+Suppose a detecting pair $p,h\in Q_k$, $k\ge1$, has been obtained with
+target $(D_{k-1}^2)\rtimes B_{k-1}$ at depth $\omega^k\cdot2$.
+There is a map
+\[
+ \psi\colon L_{\omega^{k+1}}(\Z\wr\Z)\longrightarrow U_k(\Q)\rtimes B_k,
+ \qquad \psi(L\pi(p))=(v,1),\quad \psi(L\pi(h))=(w,g_k),
+\]
+where $v$ has nonzero constant coefficient.
+\end{lemma}
+\begin{proof}
+Identify $(D_{k-1}^2)\rtimes B_{k-1}$ with
+$D_{k-1}\rtimes B_k$. Apply the prescribed degree-zero lifting construction
+to the split extension, retaining both source elements. The resulting depth is
+$\omega^k\cdot2+\omega^k\omega=\omega^{k+1}$.
+\end{proof}
+
+\begin{proposition}\label{prop:pairs}
+\leanproof{\leanref{pairs}}
+For every $k\ge1$ there are $p_k,h_k\in Q_k$ and a homomorphism
+\[
+ \rho_k\colon L_{\omega^k\cdot2}(\Z\wr\Z)\longrightarrow
+ (D_{k-1}\times D_{k-1})\rtimes B_{k-1}
+\]
+sending $L\pi(p_k),L\pi(h_k)$ to $((1,0),1),((0,1),1)$, respectively.
+\end{proposition}
+\begin{proof}
+The base follows from Lemmas~\ref{lem:initial} and~\ref{lem:extract}.
+Suppose the pair is constructed at level $k$ and take $\psi,v,w$ from
+Lemma~\ref{lem:prescribed}. Locality gives $\phi\colon LF\to Q_k$
+extending $x\mapsto p_k$, $y\mapsto h_k$.
+
+The projection of $\psi L\pi\phi$ to $B_{k-1}$ kills $F$.
+Since $F\to LF$ is onto on abelianizations, its image is perfect and
+therefore trivial in the solvable group $B_{k-1}$.
+The remaining target is the complete filtered semidirect product
+$U_k(\Q)\rtimes(D_{k-1},+)$.
+The comparison from the rational series group sends a lamp $P$ to
+$P(L_1)v$ and its shift to $(w,g_k)$. It agrees on the two generators.
+Uniqueness in this local inverse limit of nilpotent groups identifies the
+maps. Lemma~\ref{lem:surface} consequently supplies completed relations
+with first values $P(L_1)v$ and second value zero.
+
+The map $P\mapsto P(L_1)v$ is injective, by its first nonzero coefficient.
+Lemma~\ref{lem:torsion} preserves this injection after Ore localization.
+Choose $P$ whose image is outside the countable $D_k$-span of $v$.
+A $D_k$-linear functional can then send $v$ to $1$ and $P(L_1)v$ to $g_k$.
+Composing with $\psi$ gives a map $\chi$ with the four values required in
+Lemma~\ref{lem:extract}. Lifts $r,s$ of the completed relation satisfy
+\[
+ [r,p_k][s,h_k]\in\phi(\gamma_\omega(LF))\subseteq Q_{k+1}.
+\]
+Apply that lemma to obtain the next pair.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:image}]
+Choose $k\ge1$ with $\alpha\le\omega^k$.
+Lemma~\ref{lem:residual} puts $p_k$ in $\gamma_\alpha(LF)$.
+Proposition~\ref{prop:pairs} gives $L\pi(p_k)\ne1$.
+\end{proof}
+
+\appendix
+\section{The coefficient constructions}
+For a finite set $I$ with at least two elements and $B=B_k$, put
+$F_I=\Frac(\Q[B^I])$. Let $\mathcal P_I\subseteq F_I$ be generated by
+$\Q[B^I]$ and the division subrings $F_J$ for $J\subsetneq I$.
+The diagonal copy of $B$ gives its left $\Q[B]$-module structure.
+
+\begin{lemma}\label{lem:coordinates}
+\leanproof{\leanref{coordinates}}
+The module $\mathcal P_I$ is projective over $\Q[B]$.
+\end{lemma}
+\begin{proof}
+Clear a common product of proper-coordinate denominators for a finite set
+of coefficients. A coordinate missing from each factor makes the
+simultaneous diagonal left action and partial right action free. It gives
+a diagonal-linear retraction for multiplication by that factor. Compose
+these retractions for a product of denominators.
+
+A finite set is thus contained in a finite free submodule that is closed
+under solving finite linear systems in $\mathcal P_I$. Exhaust the
+countable module by such submodules. Each inclusion is pure with finitely presented quotient, hence splits. The union
+is their first term plus the direct sum of the successive complements.
+\end{proof}
+
+For $k\ge1$ and a rational vector space $V$, define
+\[
+ U_k(V)=\prod_{n\ge0}\bigl(F_{\{0,\ldots,n\}}^{S_n}\otimes V\bigr),
+ \qquad B=B_{k-1}.
+\]
+Here $S_n$ permutes the positive coordinates and fixes coordinate zero.
+Filter by degree. For $p\in D_{k-1}$ let
+\[
+ L_p z=\operatorname{Av}_{n+1}(p^{(n+1)}z)
+ \quad\text{on degree }n.
+\]
+The operators commute and satisfy $C_bL_p=L_{bp}C_b$, where $C_b$ is
+diagonal multiplication. Thus $(p,b)$ acts by $\exp(L_p)C_b$.
+Every coefficient of the exponential is a finite sum. The degree filtration
+is complete, and the normal additive factor acts trivially on its graded
+pieces.
+
+\begin{lemma}\label{lem:modulecover}
+\leanproof{\leanref{modulecover}}
+Let $k\ge1$ and let $P$ be a countably generated projective $R_k$-module.
+For some countable-dimensional $V$ there is an injective $R_k$-linear map
+$j\colon P\to U_k(V)$. Its constant coefficient induces an injection of
+the coinvariants of $P$ under the normal additive factor. Its positive
+coefficients lie in the proper-coordinate numerator submodules.
+\end{lemma}
+\begin{proof}
+Split $P$ off a countable free module. Map each free generator to the
+corresponding distinguished vector in $U_k(V)$ and restrict the map to
+$P$. In degree zero this is the free coinvariant projection followed by
+an injective numerator embedding. The splitting identifies its kernel
+with the coinvariant relations. Positive insertions have proper
+coordinate support. Clearing coordinate denominators proves injectivity.
+\end{proof}
+
+\begin{lemma}\label{lem:torsion}
+\leanproof{\leanref{torsion}}
+For every rational vector space $V$, the natural map
+$U_k(V)\to D_k\otimes_{R_k}U_k(V)$ is injective.
+\end{lemma}
+\begin{proof}
+It suffices to show that a nonzero element of $R_k$ cannot annihilate a
+nonzero vector. A rational linear form on $V$ reduces this to $V=\Q$.
+Choose the first nonzero module coefficient and a first nonzero symbol
+of the group-algebra element. Clear the finitely many coordinate denominators
+in the insertion formula. Order the resulting coordinate terms and take the
+largest distinguished shuffle. Its coefficient is nonzero in the ordered
+Ore division ring, and no smaller shuffle contributes to that term. Thus
+the action has a nonzero coefficient.
+The Ore localization criterion now gives the assertion.
+\end{proof}
+
+\emph{Formal verification.}
+Lean~4.29.0 and Mathlib
+\href{https://github.com/leanprover-community/mathlib4/commit/8a178386ffc0f5fef0b77738bb5449d50efeea95}{\texttt{8a178386ffc0}}
+are pinned. All badges link to checked declarations. The axiom audit allows only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{bousfield}
+A.~K.~Bousfield, \emph{Homological localization towers for groups and
+$\pi$-modules}, Mem. Amer. Math. Soc. \textbf{10} (1977), no.~186.
+\bibitem{cochran}
+T.~D.~Cochran, \emph{Noncommutative knot theory}, Algebr. Geom. Topol.
+\textbf{4} (2004), 347--398.
+\bibitem{dfos}
+E.~Dror Farjoun, K.~E.~Orr and S.~Shelah, \emph{Bousfield localization as
+an algebraic closure of groups}, Israel J. Math. \textbf{66} (1989), 143--153.
+\bibitem{im2019}
+S.~O.~Ivanov and R.~Mikhailov, \emph{A finite $\Q$-bad space}, Geom. Topol.
+\textbf{23} (2019), 1237--1249.
+\end{thebibliography}
+\end{document}

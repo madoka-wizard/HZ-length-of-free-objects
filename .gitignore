@@ -1,6 +1,8 @@
 .lake/
 .tools/
-/paper/
+/paper/*
+!/paper/hz-length-wreath.tex
+!/paper/hz-length-wreath.pdf
 /tmp/
 *.zip
 *.olean

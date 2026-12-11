@@ -19,6 +19,9 @@ $$
 \ell_{H\mathbb Z}(M)\geq\omega^\omega.
 $$
 
+Machine-generated companion to the formalization, intended to make the Lean proof
+human-readable: [hz-length-wreath.pdf](paper/hz-length-wreath.pdf).
+
 Lean **4.29.0** and Mathlib commit
 `8a178386ffc0f5fef0b77738bb5449d50efeea95` are pinned in the Lake configuration.
 Mathlib is the only external Lean dependency.
@@ -84,6 +87,5 @@ The [proof map](docs/Proof.md) describes the mathematical dependencies.
 The [development notes](docs/Development.md) give focused and offline checks.
 Public imports contain no audit commands.
 
-The local article and the supplied proof PDF are in `paper/`, which is excluded
-from Git. The article's badges link to the corresponding Lean declarations at a
-fixed GitHub revision.
+The article is in `paper/`. Its Lean badges link to the corresponding declarations
+at a fixed GitHub revision.
